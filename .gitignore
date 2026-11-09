@@ -8,7 +8,12 @@ data/
 # Rust
 services/ledger-core/target/
 sdk/rust/ration-client/target/
+contracts-near/*/target/
 **/*.proptest-regressions
+
+# near-anchor's generated NEAR Testnet account keys — never commit a
+# private key, even a disposable testnet-only one.
+.secrets/
 
 # C
 services/wal/*.o

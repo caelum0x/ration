@@ -1,0 +1,25 @@
+[package]
+name = "audit_anchor"
+version = "0.1.0"
+edition = "2021"
+description = "NEAR Hackathon 2026 — AuditAnchor: periodically anchors Ration's own append-only, hash-chained audit-log chain-tip to NEAR Testnet so it is independently, publicly, tamper-evidently verifiable without trusting Ration's own database."
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+near-sdk = "5"
+borsh = "1"
+
+[dev-dependencies]
+near-sdk = { version = "5", features = ["unit-testing"] }
+
+[profile.release]
+codegen-units = 1
+opt-level = "z"
+lto = true
+debug = false
+panic = "abort"
+overflow-checks = true
