@@ -7,12 +7,28 @@ independent — different repos, different NEAR Testnet contracts, no shared cod
 path — this note exists only to satisfy the hackathon's one-entrant/cross-reference
 expectation.
 
-**🎬 Demo video:** [`media/near-demo-2026-11-10.mp4`](media/near-demo-2026-11-10.mp4) —
-a real, unedited recording of `near-anchor demo` run against a dedicated,
-freshly-deployed NEAR Testnet account (`ration-demo-23bd92e5.testnet`,
-created via the free public faucet). Shows two real audit-log records
-appended, the chain anchored on-chain, and the live on-chain anchor
-independently re-read and confirmed to match the local chain tip. Anchor tx:
+**🎬 Demo video (primary, submission-ready):** [`media/ration-near-demo-2026-11-11.mp4`](media/ration-near-demo-2026-11-11.mp4) —
+69.8s, 1920x1080, narrated (Deepgram Aura-2 TTS, burned-in captions,
+-14.5 LUFS / -1.9 dBTP). A real, unedited `near-anchor demo` run against
+a dedicated, freshly-deployed NEAR Testnet account
+(`ration-video-61849d567f.testnet`), **plus** an independent raw-RPC
+re-read and a deliberate replay attempt shown being rejected live
+on-chain — not just the append+anchor steps. Anchor tx:
+[`5YebAM2YRyoneabk8npkH3a8VnnevnLv9NLkBT5ome1t`](https://testnet.nearblocks.io/txns/5YebAM2YRyoneabk8npkH3a8VnnevnLv9NLkBT5ome1t);
+replay rejection tx:
+[`7v6m81jkbT2K5AjVBbDray9hXWVB2cHvTBWt3Uui469o`](https://testnet.nearblocks.io/txns/7v6m81jkbT2K5AjVBbDray9hXWVB2cHvTBWt3Uui469o)
+(failed on-chain exactly as intended — nearcore's own panic:
+*"sequence must strictly advance..."*). Pitch deck:
+[`PITCH-DECK.md`](PITCH-DECK.md) / `.pdf` / `.pptx` in this same
+directory.
+
+**Earlier, shorter recording (kept, not deleted):** [`media/near-demo-2026-11-10.mp4`](media/near-demo-2026-11-10.mp4) —
+4.6s, a real, unedited recording of `near-anchor demo` run against a
+different dedicated, freshly-deployed NEAR Testnet account
+(`ration-demo-23bd92e5.testnet`, created via the free public faucet).
+Shows two real audit-log records appended, the chain anchored
+on-chain, and the live on-chain anchor independently re-read and
+confirmed to match the local chain tip. Anchor tx:
 [`z8GWsRVxDykJ55rTKgb4dbN9WTH1UGMzk4NhQfogFrt`](https://testnet.nearblocks.io/txns/z8GWsRVxDykJ55rTKgb4dbN9WTH1UGMzk4NhQfogFrt).
 (The repo's primary submission account/contract referenced elsewhere in this
 doc, `ration-anchor-286ca315f1.testnet`, is unchanged and separately live —

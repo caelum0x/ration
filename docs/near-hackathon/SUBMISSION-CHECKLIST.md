@@ -59,7 +59,24 @@ checklist for the same hackathon.
       account/contract id and every transaction hash above, and
       `plans/INDEX.md` updated to point at it.
 
-## Done (demo video, added 2026-11-10)
+## Done (demo video + pitch deck, added 2026-11-11)
+
+- [x] **Primary submission demo video, narrated** — 69.8s, 1920x1080,
+      Deepgram Aura-2 narration with burned-in captions
+      (-14.5 LUFS / -1.9 dBTP), built entirely from real captures: a
+      real `near-anchor demo` run plus a raw-RPC re-read plus a
+      deliberate replay attempt shown being rejected live on-chain
+      (not just append+anchor). Committed:
+      [`media/ration-near-demo-2026-11-11.mp4`](media/ration-near-demo-2026-11-11.mp4)
+      (+ `.cast`). Anchor tx `5YebAM2YRyoneabk8npkH3a8VnnevnLv9NLkBT5ome1t`;
+      replay-rejection tx `7v6m81jkbT2K5AjVBbDray9hXWVB2cHvTBWt3Uui469o`.
+      Full detail in `HACKATHON.md`'s "🎬 Demo video" line.
+- [x] **Pitch deck** — `PITCH-DECK.md` (Marp), exported to
+      `PITCH-DECK.pdf` and `PITCH-DECK.pptx`, 11 slides covering
+      problem/market/solution/architecture/live proof/track fit +
+      judging-criteria mapping/honest traction/roadmap/team/links.
+
+## Done (earlier demo video, added 2026-11-10 — kept, not deleted)
 
 - [x] **Demo video recorded** — a real, unedited `near-anchor demo` run
       (`asciinema` + `agg` + `ffmpeg`, same tooling cred402 used for its
@@ -71,8 +88,9 @@ checklist for the same hackathon.
       raw `EXPERIMENTAL_tx_status` RPC call outside the tool itself.
       Committed: [`media/near-demo-2026-11-10.mp4`](media/near-demo-2026-11-10.mp4)
       (+ `.gif`/`.cast`), commit `da8f906`. Anchor tx:
-      `z8GWsRVxDykJ55rTKgb4dbN9WTH1UGMzk4NhQfogFrt`. Full detail in
-      `HACKATHON.md`'s "🎬 Demo video" line.
+      `z8GWsRVxDykJ55rTKgb4dbN9WTH1UGMzk4NhQfogFrt`. Superseded as the
+      primary attachment by the narrated video above, but kept as a
+      shorter alternate.
 
 ## Owner-only (fill in before submitting)
 
