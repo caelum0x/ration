@@ -17,6 +17,13 @@
 //	                                 initialize it (one transaction)
 //	near-anchor commit              read the real local audit-log chain
 //	                                 tip and anchor it on-chain
+//	near-anchor schedule            long-running: repeat `commit`'s
+//	                                 decide-then-anchor logic on a fixed
+//	                                 interval (RATION_NEAR_ANCHOR_INTERVAL,
+//	                                 default 5m) forever, skipping ticks
+//	                                 where nothing new has been appended
+//	                                 since the last on-chain anchor — see
+//	                                 internal/nearanchor/scheduler.go
 //	near-anchor verify              compare the real local chain tip
 //	                                 against what is currently anchored
 //	                                 on-chain and report match/mismatch
@@ -39,6 +46,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/signal"
+	"syscall"
 	"time"
 
 	"github.com/caelum0x/ration/services/audit-log/internal/nearanchor"
@@ -64,6 +73,8 @@ func run(args []string) int {
 		return cmdDeploy(ctx, args[1:])
 	case "commit":
 		return cmdCommit(ctx)
+	case "schedule":
+		return cmdSchedule(ctx)
 	case "verify":
 		return cmdVerify(ctx)
 	case "demo":
@@ -84,6 +95,10 @@ Subcommands:
   deploy <wasm>    deploy contracts-near/audit_anchor's wasm to the
                    signer account and initialize it
   commit           anchor the real local audit-log chain tip on-chain
+  schedule         long-running: repeat commit's decide-then-anchor
+                   logic every RATION_NEAR_ANCHOR_INTERVAL (default 5m)
+                   until SIGINT/SIGTERM, skipping ticks where nothing
+                   new has been appended since the last anchor
   verify           compare the local chain tip against what is
                    currently anchored on-chain
   demo             append two real audit-log records, anchor the real
@@ -205,6 +220,35 @@ func cmdCommit(ctx context.Context) int {
 
 	fmt.Printf("near-anchor: anchored on NEAR Testnet. tx=%s\n  %s\n  on-chain record: sequence=%d hash=%s anchored_at_block_timestamp=%d\n",
 		result.TransactionHash, result.ExplorerURL, result.Anchor.Sequence, result.Anchor.ChainTipHash, result.Anchor.AnchoredAtBlockTimestamp)
+	return 0
+}
+
+// cmdSchedule runs the auto-anchoring loop (internal/nearanchor's
+// RunScheduler) until the process receives SIGINT or SIGTERM, at which
+// point signal.NotifyContext cancels ctx and RunScheduler returns
+// cleanly after finishing (not aborting mid-flight) whatever tick is
+// currently in progress. This is the real fix for the "anchoring is
+// manual" gap: instead of an operator remembering to run `near-anchor
+// commit` by hand, this runs unattended, batching however many new
+// audit-log records have landed since the last tick into exactly one
+// anchor transaction, and doing nothing (not even a failed on-chain
+// call) on a tick where nothing changed.
+func cmdSchedule(ctx context.Context) int {
+	cfg, err := nearanchor.LoadForCommit()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "near-anchor schedule: %v\n", err)
+		return 1
+	}
+
+	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	interval := nearanchor.ScheduleInterval()
+	rpc := nearanchor.NewRPCClient(cfg.RPCURL)
+	if err := nearanchor.RunScheduler(ctx, cfg, rpc, interval, os.Stdout); err != nil {
+		fmt.Fprintf(os.Stderr, "near-anchor schedule: %v\n", err)
+		return 1
+	}
 	return 0
 }
 

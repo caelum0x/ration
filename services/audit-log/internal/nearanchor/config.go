@@ -3,6 +3,7 @@ package nearanchor
 import (
 	"fmt"
 	"os"
+	"time"
 )
 
 // defaultFunctionCallGas is 100 Tgas — nearcore's own convention for a
@@ -66,4 +67,22 @@ func getenvDefault(key, def string) string {
 		return v
 	}
 	return def
+}
+
+// ScheduleInterval reads RATION_NEAR_ANCHOR_INTERVAL as a Go duration
+// string (e.g. "5m", "30s", "1h") for `near-anchor schedule`, falling
+// back to DefaultScheduleInterval if it is unset, empty, unparsable, or
+// non-positive — a scheduler should never start with a zero or
+// negative tick interval, since that would spin as fast as the RPC
+// round-trip allows instead of waiting at all.
+func ScheduleInterval() time.Duration {
+	v := os.Getenv("RATION_NEAR_ANCHOR_INTERVAL")
+	if v == "" {
+		return DefaultScheduleInterval
+	}
+	d, err := time.ParseDuration(v)
+	if err != nil || d <= 0 {
+		return DefaultScheduleInterval
+	}
+	return d
 }
