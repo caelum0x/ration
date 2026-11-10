@@ -1,5 +1,12 @@
 # Ration × NEAR Hackathon 2026 (Nov 1-14, dev deadline Nov 14 23:59 UTC)
 
+**Same person, two separate entries:** the owner of this repo is also submitting
+[Cred402](https://github.com/caelum0x/cred402) (`HACKATHON.md`) to the
+**Agent Economy** track in this same NEAR Hackathon. The two submissions are
+independent — different repos, different NEAR Testnet contracts, no shared code
+path — this note exists only to satisfy the hackathon's one-entrant/cross-reference
+expectation.
+
 ## Track
 
 **AI Security & Defense** — "Trust, but verify."
