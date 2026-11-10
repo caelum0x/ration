@@ -7,6 +7,19 @@ independent — different repos, different NEAR Testnet contracts, no shared cod
 path — this note exists only to satisfy the hackathon's one-entrant/cross-reference
 expectation.
 
+**🎬 Demo video:** [`media/near-demo-2026-11-10.mp4`](media/near-demo-2026-11-10.mp4) —
+a real, unedited recording of `near-anchor demo` run against a dedicated,
+freshly-deployed NEAR Testnet account (`ration-demo-23bd92e5.testnet`,
+created via the free public faucet). Shows two real audit-log records
+appended, the chain anchored on-chain, and the live on-chain anchor
+independently re-read and confirmed to match the local chain tip. Anchor tx:
+[`z8GWsRVxDykJ55rTKgb4dbN9WTH1UGMzk4NhQfogFrt`](https://testnet.nearblocks.io/txns/z8GWsRVxDykJ55rTKgb4dbN9WTH1UGMzk4NhQfogFrt).
+(The repo's primary submission account/contract referenced elsewhere in this
+doc, `ration-anchor-286ca315f1.testnet`, is unchanged and separately live —
+this demo used its own fresh account specifically so the recording would
+start from a clean sequence=0 instead of replaying the primary account's
+already-advanced history.)
+
 ## Track
 
 **AI Security & Defense** — "Trust, but verify."

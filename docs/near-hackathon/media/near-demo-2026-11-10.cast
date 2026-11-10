@@ -1,0 +1,9 @@
+{"version":3,"term":{"cols":80,"rows":24},"timestamp":1794291558,"command":"/tmp/near-anchor demo","title":"Ration x NEAR Hackathon - live audit-anchor demo","env":{"SHELL":"/bin/zsh"}}
+[0.008, "o", "[1/4] appending two real records to the audit-log chain at /tmp/ration-near-demo-data-2026-11-10-fresh/audit.log ...\r\n"]
+[0.013, "o", "      appended AgentDecision: sequence=1 hash=b27a789fc5c58ec98978fd142b08d24b6c082d7ae00323bbb9fb34a00e4a9bba\r\n"]
+[0.004, "o", "      appended LedgerEntry:   sequence=2 hash=7e4b23d9a71a4536cf33e59d4318bfda36f24be7376f43b9aea17419b1dfbb4e\r\n"]
+[0.000, "o", "[2/4] local chain integrity: intact=true records_checked=2, tip is now sequence=2 hash=7e4b23d9a71a4536cf33e59d4318bfda36f24be7376f43b9aea17419b1dfbb4e\r\n"]
+[0.000, "o", "[3/4] anchoring sequence=2 hash=7e4b23d9a71a4536cf33e59d4318bfda36f24be7376f43b9aea17419b1dfbb4e on NEAR Testnet (contract ration-demo-23bd92e5.testnet) ...\r\n"]
+[1.528, "o", "      committed. tx=z8GWsRVxDykJ55rTKgb4dbN9WTH1UGMzk4NhQfogFrt\r\n      https://testnet.nearblocks.io/txns/z8GWsRVxDykJ55rTKgb4dbN9WTH1UGMzk4NhQfogFrt\r\n[4/4] independently re-reading the local chain tip and the live on-chain anchor to confirm they match ...\r\n"]
+[0.086, "o", "      on-chain anchor matches the real local chain tip\r\n\r\nnear-anchor demo: PASSED — a real audit-log entry was written, the hash chain advanced, the anchor transaction was confirmed on NEAR Testnet, and the on-chain stored hash matches the real local chain tip.\r\n"]
+[0.004, "x", "0"]
