@@ -59,18 +59,20 @@ checklist for the same hackathon.
       account/contract id and every transaction hash above, and
       `plans/INDEX.md` updated to point at it.
 
-## Not yet done (demo video)
+## Done (demo video, added 2026-11-10)
 
-- [ ] **Demo video** — cred402's own submission for this same hackathon
-      recorded a real terminal session (`asciinema` + `agg` + `ffmpeg`)
-      of its live-Testnet demo. The equivalent for this submission would
-      be recording `near-anchor demo`'s real output (see "How to run it"
-      in `HACKATHON.md`) the same way. Not recorded in this pass —
-      flagged here rather than silently skipped, since the hackathon's
-      required X post (below) needs *some* visual (a recorded video, or
-      failing that, plain screenshots of the real terminal output and/or
-      the NEAR Testnet explorer links above) attached to satisfy the
-      "demo video or screenshots" requirement.
+- [x] **Demo video recorded** — a real, unedited `near-anchor demo` run
+      (`asciinema` + `agg` + `ffmpeg`, same tooling cred402 used for its
+      own submission) against a dedicated, freshly-deployed NEAR Testnet
+      account (`ration-demo-23bd92e5.testnet`) so the recording starts
+      from a clean sequence instead of replaying the primary account's
+      already-advanced history. Shows two real audit-log records
+      appended and anchored on-chain, independently re-confirmed via a
+      raw `EXPERIMENTAL_tx_status` RPC call outside the tool itself.
+      Committed: [`media/near-demo-2026-11-10.mp4`](media/near-demo-2026-11-10.mp4)
+      (+ `.gif`/`.cast`), commit `da8f906`. Anchor tx:
+      `z8GWsRVxDykJ55rTKgb4dbN9WTH1UGMzk4NhQfogFrt`. Full detail in
+      `HACKATHON.md`'s "🎬 Demo video" line.
 
 ## Owner-only (fill in before submitting)
 
@@ -95,10 +97,11 @@ checklist for the same hackathon.
      for the actual payout account.
 
 3. **Demo post on X (required)** — must state you built this at NEAR
-   HACKATHON, tag `@NEARProtocol`, use `#NEARHackathon`, and attach a
-   demo video or screenshots (see "Not yet done" above for what's
-   available to attach right now vs. what a fuller recorded demo would
-   add).
+   HACKATHON, tag `@NEARProtocol`, use `#NEARHackathon`, and attach the
+   real demo video recorded above
+   (`media/near-demo-2026-11-10.mp4`). Draft caption ready at
+   [`X-POST-DRAFT-2026-11-10.md`](X-POST-DRAFT-2026-11-10.md) in this
+   same directory — owner just needs to copy/attach/post.
    - X/Twitter post URL (must tag @NEARProtocol + #NEARHackathon):
      `[OWNER: fill in once posted]`
 
