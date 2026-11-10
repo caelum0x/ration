@@ -1,4 +1,4 @@
-# NEAR Hackathon submission checklist (dev deadline Nov 14 2026 23:59 UTC, judging Nov 16-18)
+# NEAR Hackathon submission checklist (dev deadline Nov 14 2026 23:59 UTC, results by Nov 18 2026 23:59 UTC)
 
 Code, contract, tests, and docs are done and verified live on NEAR
 Testnet. What's left is short and owner-only (identity + a social post +

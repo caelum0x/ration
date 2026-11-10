@@ -25,8 +25,8 @@ tampered with.
 This clip is a real, unedited terminal session: two real audit-log
 records appended, anchored on-chain against a live NEAR Testnet
 contract, then independently re-read via raw RPC to confirm the match.
-We also deliberately tried replaying an already-anchored sequence on a
-sibling contract — nearcore itself rejected it on-chain.
+We also deliberately tried replaying an already-anchored sequence on
+the same contract — nearcore itself rejected it on-chain.
 
 @NEARProtocol #NEARHackathon
 

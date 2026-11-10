@@ -103,6 +103,19 @@ make run-demo         # starts wal-backed ledger-core, auth, tenant-registry,
 ./bin/tui              # watch it live in a second terminal
 ```
 
+## NEAR Hackathon (Nov 1-14, 2026)
+
+This submission anchors Ration's append-only, hash-chained audit trail to a
+NEAR smart contract we wrote and deployed ourselves, for the **AI Security &
+Defense** track at `nearhackathon.com`. See
+[`docs/near-hackathon/HACKATHON.md`](docs/near-hackathon/HACKATHON.md) for the
+submission writeup and run-it-yourself steps.
+
+Same person, two separate entries: the owner of this repo is also submitting
+[Cred402](https://github.com/caelum0x/cred402) (Agent Economy track) to this
+same NEAR Hackathon — different repo, different NEAR Testnet contract, no
+shared code path.
+
 ## Airwallex mode
 
 `AIRWALLEX_MODE=mock` (default) runs entirely against an in-process fake
