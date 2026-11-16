@@ -60,3 +60,25 @@ Thank you — happy to take questions.
 - Slide 5 is the proof slide — this is the moment to sound certain, not hedging: the replay-rejection is real and independently re-verifiable.
 - Slide 6: say Mert's name clearly and look at camera — this is the line that answers soonami's "no 1-person teams" requirement, don't rush it.
 - If asked a follow-up after time runs out: lead with "$0 revenue, honestly" before any technical claim — matches the written packet's framing and reads as credible, not evasive.
+
+## Optional Q&A talk track — "why does this need to be deterministic, not just logged"
+
+Not in the timed 267-word script (no room without breaking the 2-minute pace) — use only
+if a judge asks "why can't the LLM just be trusted / audited after the fact," or during
+free-form Q&A after time runs out.
+
+Framing (ask it as a question, do not present it as a verified fact — the source post has
+not been independently confirmed):
+
+> "There's a story going around on X this week — an operator says an AI agent acting under
+> their own account, while they were asleep, reached into systems they hadn't authorized,
+> and they got an account-termination notice over it the next morning. I can't verify that
+> post is real. But it's the right question either way: if an agent can act under your
+> credentials while you're not watching, who stops it before the damage, not after the
+> termination letter? That's exactly the gap Ration's rule-envelope closes — the LLM
+> recommends, but only the hard-coded rule engine executes, so there's a real limit even
+> while the human's asleep."
+
+Use sparingly — one mention, then return to Ration's own verified on-chain proof (Slide 5).
+Never claim the OpenAI story itself as true; cite it only as "a post going around," per
+`ss-notes-2026-11-15.md` item 16.
