@@ -72,20 +72,21 @@ Today's answer is almost always: **"we log it, trust us."**
 | Replay/tamper guard enforced **by the chain**, not our code | deliberate replay attempt rejected on-chain: *"sequence must strictly advance..."* |
 | Zero regressions | 15/15 ledger-core tests, full `go test ./... -race` clean, 9 new NEAR integration tests |
 | Judge can run it live, not just watch a recording | one command: `near-anchor demo` — recorded run already in the public repo |
+| Usage-based business model is real code, not a slide | `near-anchor billing-report` computes a real per-tenant invoice from real metered anchor-commit events — run it yourself |
 
 Built to **two independent external rubrics**: Airwallex's Agentic Banking Hackathon (original build) and NEAR's AI Security & Defense track — not self-graded.
 
 ---
 
-## Business model (hypothesis — not yet priced)
+## Business model (real metering primitive; price itself still a hypothesis)
 
 Ration is infrastructure, not an app — the buyer is **any platform that is about to give an AI agent spending authority**:
 
-- **Verification-as-a-service**: usage-based pricing per anchored audit event, for platforms that want a third-party-checkable trust primitive without building one.
+- **Verification-as-a-service**: usage-based pricing per anchored audit event, for platforms that want a third-party-checkable trust primitive without building one. **This is now real, running code**, not just a pricing slide: `services/audit-log/internal/billing` meters one real event per confirmed `near-anchor commit`/`demo` transaction into a per-tenant, append-only usage ledger, and `near-anchor billing-report` computes a real multi-tenant invoice from it — anyone can run both commands themselves. Proposed starting price: **$0.05 per anchored event**, well above NEAR's own real mainnet gas cost for the same call, so the unit economics are margin-positive by construction.
 - **Licensed deterministic-envelope engine**: embed Ration's rule-envelope + audit core directly into a fintech's or agent platform's own stack.
 - **Open-source top-of-funnel**: the hand-rolled Go NEAR signer (no maintained SDK exists) ships as a standalone open-source package — a credible, developer-first way to reach the exact platforms above.
 
-Honest flag: **no pricing has been tested with a real customer yet.** This is a hypothesis to validate, not a confirmed model.
+Honest flag: **the $0.05/event price point has not been tested with a real customer.** The metering, invoicing, and per-tenant usage-tracking mechanism is real and running today (verified live 2026-11-17: a real NEAR Testnet anchor commit, tx `A3Xb2eMWg1T2PTHwY6s9hVmcq3zqtjZ3MLvDcPpST8gE`, metered and billed $0.05 via `near-anchor billing-report`) — the price itself, and whether any platform will pay it, is still a hypothesis to validate.
 
 ---
 

@@ -41,6 +41,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/caelum0x/ration/services/audit-log/internal/billing"
 	"github.com/caelum0x/ration/services/audit-log/internal/nearanchor"
 	"github.com/caelum0x/ration/services/audit-log/internal/store"
 )
@@ -68,6 +69,8 @@ func run(args []string) int {
 		return cmdVerify(ctx)
 	case "demo":
 		return cmdDemo(ctx)
+	case "billing-report":
+		return cmdBillingReport(ctx)
 	default:
 		fmt.Fprintf(os.Stderr, "near-anchor: unknown subcommand %q\n\n", args[0])
 		printUsage()
@@ -88,6 +91,10 @@ Subcommands:
                    currently anchored on-chain
   demo             append two real audit-log records, anchor the real
                    resulting chain tip on NEAR Testnet, then verify it
+  billing-report   print a real usage-based invoice computed from every
+                   anchor-commit event metered so far (the "usage-based
+                   pricing per anchored audit event" business model,
+                   as running code instead of pitch-deck prose)
 
 Configuration via environment variables — see
 services/audit-log/internal/nearanchor/config.go.`)
@@ -205,6 +212,72 @@ func cmdCommit(ctx context.Context) int {
 
 	fmt.Printf("near-anchor: anchored on NEAR Testnet. tx=%s\n  %s\n  on-chain record: sequence=%d hash=%s anchored_at_block_timestamp=%d\n",
 		result.TransactionHash, result.ExplorerURL, result.Anchor.Sequence, result.Anchor.ChainTipHash, result.Anchor.AnchoredAtBlockTimestamp)
+
+	if err := recordBillingEvent(cfg, tip, result); err != nil {
+		// Metering is a real but non-critical side effect of a
+		// commit that has already succeeded on-chain — a billing
+		// ledger write failure must never make an otherwise-successful
+		// anchor commit look like it failed.
+		fmt.Fprintf(os.Stderr, "near-anchor commit: warning: metering event not recorded: %v\n", err)
+	}
+	return 0
+}
+
+// recordBillingEvent appends one real metering event to cfg's billing
+// ledger for a just-confirmed anchor-commit transaction — see
+// internal/billing for what this is and is not evidence of.
+func recordBillingEvent(cfg nearanchor.Config, tip store.Record, result nearanchor.CommitResult) error {
+	ledger, err := billing.OpenLedger(cfg.BillingLedgerPath)
+	if err != nil {
+		return err
+	}
+	return ledger.RecordAnchorCommit(billing.MeteringEvent{
+		EventKind:         billing.EventKindAnchorCommit,
+		TenantID:          tip.TenantID,
+		Sequence:          uint64(tip.Sequence),
+		ChainTipHash:      tip.Hash,
+		TransactionHash:   result.TransactionHash,
+		Network:           "near-testnet",
+		OccurredAtUnix:    time.Now().Unix(),
+		UnitPriceUSDCents: cfg.BillingPricePerAnchorEventUSDCents,
+	})
+}
+
+// cmdBillingReport prints a real usage-based invoice computed from
+// every anchor-commit event metered so far in cfg.BillingLedgerPath —
+// the "usage-based pricing per anchored audit event" business model
+// named in the Venturethon pitch materials, as running code a judge
+// or prospective customer can execute themselves instead of a claim in
+// a deck.
+func cmdBillingReport(ctx context.Context) int {
+	_ = ctx
+	cfg, err := nearanchor.LoadForCommit()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "near-anchor billing-report: %v\n", err)
+		return 1
+	}
+
+	events, err := billing.Events(cfg.BillingLedgerPath)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "near-anchor billing-report: %v\n", err)
+		return 1
+	}
+
+	invoice := billing.ComputeInvoice(events)
+
+	fmt.Printf("near-anchor billing-report: ledger=%s\n\n", cfg.BillingLedgerPath)
+	if invoice.TotalEventCount == 0 {
+		fmt.Println("no metered anchor-commit events yet — run `near-anchor commit` or `near-anchor demo` first.")
+		return 0
+	}
+
+	fmt.Printf("%-40s %12s %14s %14s\n", "TENANT", "EVENTS", "UNIT (cents)", "SUBTOTAL ($)")
+	for _, u := range invoice.TenantUsage {
+		fmt.Printf("%-40s %12d %14d %14.2f\n", u.TenantID, u.AnchorEventCount, u.UnitPriceUSDCents, float64(u.SubtotalUSDCents)/100.0)
+	}
+	fmt.Printf("\nTOTAL anchor-commit events metered: %d\n", invoice.TotalEventCount)
+	fmt.Printf("TOTAL usage-based amount (proposed pricing, not yet charged to a real customer): $%.2f\n", float64(invoice.TotalUSDCents)/100.0)
+	fmt.Println("\nThis is a real, computed usage report from real metered events — not a revenue claim. Ration has $0 revenue and 0 paying customers today; this is the billing primitive that would charge them once it does.")
 	return 0
 }
 
@@ -309,6 +382,12 @@ func cmdDemo(ctx context.Context) int {
 		return 1
 	}
 	fmt.Printf("      committed. tx=%s\n      %s\n", commitResult.TransactionHash, commitResult.ExplorerURL)
+
+	if err := recordBillingEvent(cfg, entry, commitResult); err != nil {
+		fmt.Fprintf(os.Stderr, "near-anchor demo: warning: metering event not recorded: %v\n", err)
+	} else {
+		fmt.Printf("      metered 1 anchor_commit event for tenant=%q at %d cents (see `near-anchor billing-report`)\n", entry.TenantID, cfg.BillingPricePerAnchorEventUSDCents)
+	}
 
 	fmt.Println("[4/4] independently re-reading the local chain tip and the live on-chain anchor to confirm they match ...")
 	verifyResult, err := nearanchor.VerifyAnchor(ctx, cfg, rpc)

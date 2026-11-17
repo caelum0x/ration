@@ -3,6 +3,7 @@ package nearanchor
 import (
 	"fmt"
 	"os"
+	"strconv"
 )
 
 // defaultFunctionCallGas is 100 Tgas — nearcore's own convention for a
@@ -27,6 +28,15 @@ type Config struct {
 	SignerAccountID string
 	SignerSecretKey string
 	Gas             uint64
+
+	// BillingLedgerPath and BillingPricePerAnchorEventUSDCents drive
+	// the real usage-metering primitive in internal/billing — see
+	// that package's doc comment for why this exists and what it does
+	// (and does not) prove. Both have safe defaults so metering is
+	// on by default for every commit/demo run, same as the rest of
+	// this tool's env-var convention.
+	BillingLedgerPath                  string
+	BillingPricePerAnchorEventUSDCents int64
 }
 
 // LoadForCommit reads the subset of config needed to read the local
@@ -44,6 +54,8 @@ func LoadForCommit() (Config, error) {
 		Gas:             defaultFunctionCallGas,
 	}
 	cfg.AuditLogPath = os.Getenv("RATION_NEAR_ANCHOR_AUDIT_LOG_PATH")
+	cfg.BillingLedgerPath = getenvDefault("RATION_BILLING_LEDGER_PATH", cfg.DataDir+"/billing.jsonl")
+	cfg.BillingPricePerAnchorEventUSDCents = getenvDefaultInt64("RATION_BILLING_PRICE_PER_ANCHOR_EVENT_USD_CENTS", 5)
 
 	var missing []string
 	if cfg.ContractID == "" {
@@ -66,4 +78,20 @@ func getenvDefault(key, def string) string {
 		return v
 	}
 	return def
+}
+
+// getenvDefaultInt64 parses key as a base-10 integer, falling back to
+// def on an unset or malformed value — billing price is a soft
+// knob (see internal/billing.DefaultPricePerAnchorEventUSDCents), not
+// something a bad env var should ever make this tool crash over.
+func getenvDefaultInt64(key string, def int64) int64 {
+	v := os.Getenv(key)
+	if v == "" {
+		return def
+	}
+	n, err := strconv.ParseInt(v, 10, 64)
+	if err != nil {
+		return def
+	}
+	return n
 }

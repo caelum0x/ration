@@ -75,11 +75,11 @@ Every money-moving decision is re-verified **3 times** before it happens. The ch
 
 Ration is infrastructure — the buyer is any platform about to give an AI agent spending authority:
 
-- **Verification-as-a-service**: usage-based pricing per anchored audit event.
+- **Verification-as-a-service**: usage-based pricing per anchored audit event — **now a real, working metering primitive**, not just a sentence: every `near-anchor commit`/`demo` run meters a real confirmed anchor transaction to a per-tenant usage ledger, and `near-anchor billing-report` computes a real, numbers-backed invoice from it (proposed price: **$0.05/anchor event**, run it yourself).
 - **Licensed deterministic-envelope engine**: embed Ration's rule-envelope + audit core into a fintech's own stack.
 - **Open-source top-of-funnel**: our hand-rolled Go NEAR signer (no maintained SDK exists) ships standalone, reaching the Web3/agent-platform developer base.
 
-GTM: outbound to fintechs and agent-platform teams already shipping LLM-driven money decisions; two independent hackathon rubrics (Airwallex, NEAR) as outbound credibility signal. **Honest flag: pricing is an untested hypothesis, not validated with a paying customer.**
+GTM: outbound to fintechs and agent-platform teams already shipping LLM-driven money decisions; two independent hackathon rubrics (Airwallex, NEAR) as outbound credibility signal. **Honest flag: the $0.05/event price is a proposed starting point, not validated with a paying customer — the metering and invoicing mechanism itself is real and running, the price point is not.**
 
 ---
 
@@ -93,6 +93,7 @@ GTM: outbound to fintechs and agent-platform teams already shipping LLM-driven m
 | Deployed NEAR Testnet contract, 3 real on-chain anchors | independently re-confirmed via raw RPC, not just our own tooling |
 | Replay/tamper attempt rejected **by the chain itself** | nearcore panic: *"sequence must strictly advance..."* |
 | Zero regressions | 15/15 ledger-core tests, `go test ./... -race` clean, 9 new NEAR tests |
+| Real usage-metering primitive, not a pricing slide | `near-anchor billing-report` on 2026-11-17: real anchor-commit tx `A3Xb2eMWg1T2PTHwY6s9hVmcq3zqtjZ3MLvDcPpST8gE`, metered $0.05, independently re-runnable |
 | Judge can run it live | one command, `near-anchor demo` — recorded run in the repo |
 
 ---
